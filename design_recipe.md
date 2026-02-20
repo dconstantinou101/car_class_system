@@ -103,7 +103,7 @@ class TyreReading:
     
     
 class Tyre:
-    POSITIONS = [Frontleft, FrontRight, Rearleft, RearRight]
+  POSITIONS = [Frontleft, FrontRight, Rearleft, RearRight]
     def __init__(self, position):
         #raise ValueError if position not in POSITIONS
         self.position = position
@@ -129,7 +129,7 @@ class Tyre:
 
 
 class Car:
-POSITIONS = [Frontleft, FrontRight, Rearleft, RearRight]
+      POSITIONS = [Frontleft, FrontRight, Rearleft, RearRight]
     def __init__()
         self.tyres: {} # {position:Tyre instance }    
         pass
