@@ -110,9 +110,9 @@ class Tyre:
         self._history = []
         pass
 
-    def add_reading(self,pressure, depth):
+    def add_reading(self, pressure, depth):
         #parameters: 
-        # presseure: tyre pressure
+        # pressure: tyre pressure
         # depth: tread depth
         # returns: None
         # side effects:  constructs a TyreReading and adds to history
@@ -129,7 +129,7 @@ class Tyre:
 
 
 class Car:
-
+POSITIONS = [Frontleft, FrontRight, Rearleft, RearRight]
     def __init__()
         self.tyres: {} # {position:Tyre instance }    
         pass

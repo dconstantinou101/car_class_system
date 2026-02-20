@@ -7,7 +7,7 @@ class Tyre:
     def add_reading(self, pressure, depth):
          reading = {
             "pressure": pressure,
-            "depth":depth,
+            "depth": depth,
             'date': datetime.now().date()
 
         }
