@@ -29,39 +29,61 @@ uses asciiflow.com but you could also use excalidraw.com, draw.io, or miro.com_
 
 ```
                                                                  
-                                                                 
-                                                                 
-           ┌────────────────────────────────────────────────┐    
-           │                                                │    
-           │     car                                        │    
-           │                                                │    
-           │     - Initialises tyre instances               │    
-           │                                                │    
-           │     - add_readings(position, pressure, depth)  │    
-           │                                                │    
-           │     - latest_readings()                        │    
-           │                                                │    
-           │     - history()?                               │    
-           │                                                │    
-           └────────────────────────┬───────────────────────┘    
-                                    │                            
-                                    │                            
-                                    │ owns 4 tyres               
-                                    │                            
-                                    │                            
-                                    │                            
-                  ┌─────────────────▼────────────────┐           
-                  │                                  │           
-                  │      Tyre(position)              │           
-                  │       - position                 │           
-                  │       - tyre_history             │           
-                  │                                  │           
-                  │       - add(pressure,depth)      │           
-                  │       - last_reading( )          │           
-                  │       - history()?               │           
-                  │                                  │           
-                  │                                  │           
-                  └──────────────────────────────────┘           
+                                                                        
+                                                                     
+                                                                     
+              ┌────────────────────────────────────────────────┐     
+              │                                                │     
+              │     car                                        │     
+              │                                                │     
+              │     - tyres   {tp:Tyre}                        │     
+              │                                                │     
+              │     - add_readings(position, pressure, depth)  │     
+              │                                                │     
+              │     - latest_readings()                        │     
+              │                                                │     
+              │     - history()?                               │     
+              │                                                │     
+              └────────────────────────┬───────────────────────┘     
+                                       │                             
+                                       │                             
+                                       │ owns 4 tyres                
+                                       │                             
+                                       │                             
+                                       │                             
+                     ┌─────────────────▼─────────────────────┐       
+                     │                                       │       
+                     │      Tyre(position)                   │       
+                     │       - check valid position          │       
+                     │       - position                      │       
+                     │       - reading_history               │       
+                     │                                       │       
+                     │       - add_reading(pressure,d-pth)   │       
+                     │          - create TyreReading         │       
+                     │       - last_reading( )               │       
+                     │       - history()?                    │       
+                     └──────────────┬────────────────────────┘       
+                                    │                                
+                                    │                                
+                                    │                                
+                                    │   Tyre owns many TyreReadings  
+                                    │                                
+                                    │                                
+                                    │                                
+                                    │                                
+                          ┌─────────▼──────────────────────┐         
+                          │                                │         
+                          │                                │         
+                          │    TyreReading(pressure, depth)│         
+                          │                                │         
+                          │    -pressure                   │         
+                          │    -depth                      │         
+                          │    -date                       │         
+                          │                                │         
+                          │                                │         
+                          └────────────────────────────────┘         
+                                                                     
+                                                                     
                                                                  
                                                                  
 ```
@@ -69,58 +91,71 @@ uses asciiflow.com but you could also use excalidraw.com, draw.io, or miro.com_
 _Also design the interface of each class in more detail._
 
 ```python
-class MusicLibrary:
-    POSITIONS: list of hard coded tyre psoitions
+
+class TyreReading:
     # User-facing properties:
-    #   
-    def __init__(self):
+    # 
+    def __init__(self, pressure, depth):
+        self.pressure = pressure
+        self.depth = depth
+        self.date = datetime.now()
         pass # No code here yet
+    
+    
+class Tyre:
+    POSITIONS = [Frontleft, FrontRight, Rearleft, RearRight]
+    def __init__(self, position):
+        #raise ValueError if position not in POSITIONS
+        self.position = position
+        self._history = []
+        pass
 
-    def add(self, track):
-        # Parameters:
-        #   track: an instance of Track
-        # Side-effects:
-        #   Adds the track to the tracks property of the self object
-        pass # No code here yet
+    def add_reading(self,pressure, depth):
+        #parameters: 
+        # presseure: tyre pressure
+        # depth: tread depth
+        # returns: None
+        # side effects:  constructs a TyreReading and adds to history
+        pass
 
-    def search_by_title(self, keyword):
-        # Parameters:
-        #   keyword: string
-        # Returns:
-        #   A list of the Track objects that have titles that include the keyword
-        pass # No code here yet
+    def last_reading():
+        #parameters: none
+        # returns: last reading from _history else [] or none?
+        pass
+
+    def all_readings():
+        #returns: all in history ?
+        pass
+
 
 class Car:
-     # User-facing properties:
-    POSITIONS: list of hard coded tyre psoitions
-     def __init__(self):
-     # tyres: dict of position-tyre instance pairs
 
-     def add_readings(self, position, pressure,depth):
-        #Parameters:
-        #
+    def __init__()
+        self.tyres: {} # {position:Tyre instance }    
+        pass
+
+    def add_tyre(self, tyre):
+        #params: 
+        #tyre: instance of tyre class
+            
+       #     returns: nothings
+       #side effect:   adds tyre instance to _tyres if not already added
+       pass
 
 
+    def record_reading(self, position, pressure, depth):
+        #parameters:
+        # position: tyre position
+        # pressure:
+        # depth
+        #side effect: adds readings to tyreReading history
+        pass
 
+    def view_latest_readings(self):
+        #returns: list of latest readings for each tyre
+        pass
+    
 
-
-class Track:
-    # User-facing properties:
-    #   title: string
-    #   artist: string
-
-    def __init__(self, title, artist):
-        # Parameters:
-        #   title: string
-        #   artist: string
-        # Side-effects:
-        #   Sets the title and artist properties
-        pass # No code here yet
-
-    def format(self):
-        # Returns:
-        #   A string of the form "TITLE by ARTIST"
-        pass # No code here yet
 
 ```
 
